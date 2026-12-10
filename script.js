@@ -47,6 +47,7 @@ async function loadNews() {
 }
 
 // Afișarea articolelor
+
 function displayNews(newsList) {
     newsContainer.innerHTML = "";
 
@@ -59,6 +60,7 @@ function displayNews(newsList) {
         const card = document.createElement("article");
         card.className = "news-card";
 
+        // Imagine
         const image = document.createElement("img");
         image.src = article.image_url;
         image.alt = article.title;
@@ -68,26 +70,56 @@ function displayNews(newsList) {
             image.style.display = "none";
         };
 
+        // Titlu
         const title = document.createElement("h3");
         title.textContent = article.title;
 
+        // Rezumat
         const summary = document.createElement("p");
         summary.textContent = article.summary || "Fără rezumat disponibil.";
 
-        const source = document.createElement("p");
-        source.textContent = `Sursa: ${article.news_site}`;
+        // Data publicării
+        const publishedDate = article.published_at
+            ? new Date(article.published_at)
+            : null;
 
-        const date = document.createElement("p");
-        date.textContent = new Date(article.published_at)
-            .toLocaleDateString("ro-RO");
+        const formattedDate = publishedDate &&
+            !Number.isNaN(publishedDate.getTime())
+            ? publishedDate.toLocaleDateString("ro-RO")
+            : "Nedisponibil";
 
+        // Listă cu metadate din API
+        const metadata = document.createElement("ul");
+        metadata.className = "news-metadata";
+
+        const details = [
+            `ID articol: ${article.id ?? "Nedisponibil"}`,
+            `Sursa: ${article.news_site || "Necunoscută"}`,
+            `Publicat la: ${formattedDate}`,
+            `Articol recomandat: ${article.featured ? "Da" : "Nu"}`
+        ];
+
+        details.forEach(detail => {
+            const item = document.createElement("li");
+            item.textContent = detail;
+            metadata.appendChild(item);
+        });
+
+        // Link către articolul original
         const link = document.createElement("a");
         link.href = article.url;
         link.textContent = "Citește articolul";
         link.target = "_blank";
         link.rel = "noopener noreferrer";
 
-        card.append(image, title, summary, source, date, link);
+        card.append(
+            image,
+            title,
+            summary,
+            metadata,
+            link
+        );
+
         newsContainer.appendChild(card);
     });
 }
