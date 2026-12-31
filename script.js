@@ -126,7 +126,7 @@ function displayNews(newsList) {
 
 // Căutarea articolelor
 searchInput.addEventListener("input", () => {
-    const searchTerm = searchInput.value.toLowerCase();
+    const searchTerm = searchInput.value.trim().toLowerCase();
 
     const filteredArticles = articles.filter(article =>
         article.title.toLowerCase().includes(searchTerm)
