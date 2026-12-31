@@ -39,8 +39,6 @@ async function loadNews() {
         statusMessage.textContent =
             "Nu s-au putut încărca știrile. Verifică conexiunea și încearcă din nou.";
 
-        newsContainer.innerHTML = "";
-
     } finally {
         refreshButton.disabled = false;
     }
